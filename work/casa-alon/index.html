@@ -132,6 +132,16 @@ dialog.sent .done{display:block}dialog.sent .fields{display:none}
 .tb .na svg{width:18px;height:18px;transition:transform 120ms linear}
 .cb.has-tb .kick{display:none}
 @media (max-width:760px){ .tb{margin:-16px -18px 12px;padding:8px 18px;font-size:10px} }
+/* phones: keep the fine print small so the closing card stays short and the house stays in view */
+@media (max-width:760px){
+  .cb p.fine{font-size:10.5px;line-height:1.45;margin-top:10px}
+  .final .door-hint{font-size:11px;margin:8px 0 0}
+  .final h2{font-size:30px}
+  .final .row{margin-top:10px}
+  .final .btn{min-height:44px;padding-top:0;padding-bottom:0}
+  .clock{margin:2px 0 6px}.clock b{font-size:32px}
+  .sunlist{font-size:12.5px;gap:3px;line-height:1.35}.sunlist li i{font-size:11px;width:40px;padding-top:0}
+}
 /* map chips, lot line, pulse (refs: tag chips, pulse ring) */
 .map .lot{fill:none;stroke:#22272B;stroke-width:1;stroke-dasharray:3 2.5;opacity:.6}
 .map .chip rect{fill:#F7F4EE;stroke:#22272B;stroke-width:.8}
