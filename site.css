@@ -171,9 +171,14 @@ img{display:block;max-width:100%}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.steps li:nth-child(2)::before{right:0}.links{display:none}}
 @media (max-width:860px){
-  .stick{grid-template-columns:1fr;grid-template-rows:46vh 54vh}
-  .copy{max-width:none;right:var(--gut);top:calc(64px + 2vh)}.copy .h1{font-size:clamp(38px,11vw,52px)}.copy .sub,.copy .label{display:none}
-  .right{grid-column:1;grid-row:2;padding:0 var(--gut) 24px;align-items:start}
+  /* phones: room on top, the browser card sits just above the buttons (--foot is measured in hero.js),
+     so the card can never slide over them whatever the browser's toolbars do to the height */
+  .stick{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .copy{max-width:none;right:var(--gut);top:calc(64px + 2vh)}.copy .h1{font-size:clamp(32px,9.4vw,46px)}.copy .sub,.copy .label{display:none}
+  .right{grid-column:1;grid-row:2;padding:0 var(--gut) calc(var(--foot,150px) + 14px);align-items:end}
+  .hint{font-size:10px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browser{aspect-ratio:16/9.6}
+  .copy{top:calc(60px + 1vh)}
   .hero-foot{bottom:3vh;right:var(--gut);gap:14px}.hero-foot .actions .cta{flex:1}
   .status{display:none}
   .grid,.svc,.about{grid-template-columns:1fr}

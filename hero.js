@@ -78,10 +78,21 @@ const rim = new THREE.DirectionalLight(0xff6a2a, 1.4); rim.position.set(-3, 2.5,
 // the rest of the room carries on underneath the browser card.
 function size() {
   const r = host.getBoundingClientRect(), W = r.width, H = r.height, phone = matchMedia('(max-width:860px)').matches;
-  // the room is framed between the headline block and the buttons, so text never sits on it
   const copyEl = document.getElementById('copy'), footEl = document.getElementById('foot');
-  const top = phone ? H * .13 : Math.max(0, copyEl.getBoundingClientRect().bottom - r.top - H * .02);
-  const bottom = phone ? H * .41 : Math.max(0, r.bottom - footEl.getBoundingClientRect().top - H * .02);
+  let top, bottom;
+  if (phone) {
+    // reserve the buttons' space under the card first, then frame the room between headline and card
+    const stick = host.parentElement;
+    stick.style.setProperty('--foot', Math.ceil(r.bottom - footEl.getBoundingClientRect().top) + 'px');
+    top = Math.max(0, copyEl.getBoundingClientRect().bottom - r.top);
+    // the rug's front edge tucks just under the card's top (a small overlap, like desktop)
+    const br = document.getElementById('browser').getBoundingClientRect();
+    bottom = Math.max(0, r.bottom - (br.top + br.height * .12));
+  } else {
+    // the room is framed between the headline block and the buttons, so text never sits on it
+    top = Math.max(0, copyEl.getBoundingClientRect().bottom - r.top - H * .02);
+    bottom = Math.max(0, r.bottom - footEl.getBoundingClientRect().top - H * .02);
+  }
   const fw = phone ? W : W * 5 / 12, fh = Math.max(120, H - top - bottom);
   renderer.setSize(W, H, false); camera.aspect = fw / fh; camera.fov = phone ? 32 : 27;
   camera.setViewOffset(fw, fh, 0, -top, W, H); camera.updateProjectionMatrix();
