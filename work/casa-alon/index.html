@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Alon · A house on a quiet cove</title>
+<meta name="description" content="Casa Alon is a three-bedroom beach house on a quiet cove in the Visayas: coral stone below, narra and capiz above, a plunge pool facing the sunset.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2322272B'/><path d='M6 16 L16 8 L26 16Z' fill='%23C2367A'/><rect x='9' y='16' width='14' height='9' fill='%23ECE6DA'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk:#F7F4EE; --stone:#ECE6DA; --narra:#9A6A43; --glass:#8FB8B0; --basalt:#22272B; --soft:#555B60; --bloom:#C2367A; --bloom-ink:#FFFFFF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{background:#EEC9A0}
+body{margin:0;color:var(--basalt);font:16px/1.6 var(--display);background:#EEC9A0}
+::selection{background:var(--bloom);color:#fff}
+:focus-visible{outline:2px solid var(--bloom);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#world{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;touch-action:pan-y}
+.posters{position:fixed;inset:0;z-index:0;display:none}
+.posters img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 600ms var(--ease)}
+.posters img.on{opacity:1}
+.no-webgl #world{display:none}.no-webgl .posters{display:block}
+.spacer{position:relative;z-index:-1;pointer-events:none}
+
+/* top bar: wordmark + one action, very light */
+.top{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,3vw,36px);pointer-events:none}
+.top > *{pointer-events:auto}
+.mark{font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--basalt);text-decoration:none;background:rgb(247 244 238 / .78);backdrop-filter:blur(10px);padding:10px 14px;border-radius:10px}
+.mark i{font-style:normal;color:var(--bloom)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:13px 20px;background:var(--bloom);color:var(--bloom-ink);
+  font:700 14px/1 var(--display);letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 18px -8px rgb(120 20 70 / .6);transition:transform 120ms var(--ease),background-color 160ms var(--ease)}
+.btn:hover{background:#AD2C6B}.btn:active{transform:translateY(1px) scale(.98)}
+
+/* site-plan map nav */
+.map{position:fixed;z-index:30;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vh,32px);width:212px;padding:12px;border-radius:14px;
+  background:rgb(247 244 238 / .86);backdrop-filter:blur(10px);box-shadow:0 10px 30px -14px rgb(34 39 43 / .5)}
+.map svg{display:block;width:100%;height:auto}
+.map .k{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:8px}
+.map .k b{color:var(--basalt);font-weight:500}
+.wps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.wps button{all:unset;cursor:pointer;text-align:center;font:500 11px/1 var(--mono);padding:7px 0;border-radius:6px;color:var(--soft);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.wps button:hover{background:var(--stone);color:var(--basalt)}
+.wps button[aria-current="true"]{background:var(--basalt);color:#fff}
+.wps button:focus-visible{outline:2px solid var(--bloom)}
+
+/* copy layer: real text at waypoints */
+.copy{position:fixed;inset:0;z-index:20;pointer-events:none}
+.cb{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(16px,4vh,40px);width:min(430px,calc(100vw - 32px));
+  padding:22px 24px;border-radius:16px;background:rgb(247 244 238 / .9);backdrop-filter:blur(12px);box-shadow:0 18px 40px -20px rgb(34 39 43 / .45);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity 420ms var(--ease),transform 420ms var(--ease),visibility 0s 420ms}
+.cb.on{opacity:1;visibility:visible;transform:none;transition:opacity 420ms var(--ease),transform 420ms var(--ease),visibility 0s;pointer-events:auto}
+.cb .kick{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--narra);margin:0 0 10px}
+.cb h1,.cb h2{font:800 clamp(34px,3.6vw,52px)/.95 var(--display);letter-spacing:-.045em;margin:0 0 12px}
+.cb h1{font-size:clamp(56px,6.5vw,96px)}
+.cb p{margin:0 0 12px;color:#3B4045}
+.cb p:last-child{margin-bottom:0}
+.cb .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.cb .row small{font:500 12px var(--mono);color:var(--soft)}
+.cb.top-left{top:86px;bottom:auto}
+.clock{display:flex;align-items:baseline;gap:12px;margin:6px 0 10px}
+.clock b{font:800 54px/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.clock span{font:500 12px var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.1em}
+.sunlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.sunlist li{display:flex;gap:10px;color:var(--soft);transition:color 200ms var(--ease)}
+.sunlist li i{font:normal 500 12px var(--mono);width:44px;flex:none;padding-top:2px}
+.sunlist li.on{color:var(--basalt)}
+.sunlist li.on i{color:var(--bloom)}
+.fine{font:400 11.5px/1.5 var(--mono);color:var(--soft);margin-top:14px}
+.final h2{font-size:clamp(40px,4.6vw,64px)}
+.final .door-hint{font:500 12px var(--mono);color:var(--narra);margin-top:10px}
+
+/* room tags floating over the model */
+.tags{position:fixed;inset:0;z-index:15;pointer-events:none}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border:0;
+  font:600 13px/1 var(--display);padding:9px 12px 9px 10px;border-radius:999px;background:var(--chalk);color:var(--basalt);
+  box-shadow:0 6px 16px -8px rgb(34 39 43 / .6);display:flex;gap:8px;align-items:center;opacity:0;visibility:hidden;transition:opacity 260ms var(--ease),background-color 160ms var(--ease)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bloom);box-shadow:0 0 0 4px rgb(194 54 122 / .18)}
+.tag.on{opacity:1;visibility:visible}
+.tag:hover,.tag[aria-expanded="true"]{background:var(--basalt);color:#fff}
+.room{position:fixed;z-index:25;right:clamp(16px,3vw,36px);top:86px;width:min(320px,calc(100vw - 32px));padding:18px 20px;border-radius:14px;
+  background:var(--basalt);color:#EDE9E2;box-shadow:0 18px 40px -20px rgb(0 0 0 / .6);opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity 220ms var(--ease),transform 220ms var(--ease),visibility 0s 220ms}
+.room.on{opacity:1;visibility:visible;transform:none;transition:opacity 220ms var(--ease),transform 220ms var(--ease),visibility 0s}
+.room h3{font:800 26px/1 var(--display);letter-spacing:-.03em;margin:0 0 8px;color:#fff}
+.room .lvl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#E59AC0;margin:0 0 8px}
+.room p{margin:0;font-size:14.5px;line-height:1.6;color:#CFCAC1}
+.room button{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;font:500 18px/1 var(--mono);color:#CFCAC1;padding:4px 8px;border-radius:6px}
+.room button:hover{color:#fff;background:rgb(255 255 255 / .08)}
+
+dialog{border:0;padding:0;border-radius:16px;width:min(440px,calc(100vw - 32px));background:var(--chalk);color:var(--basalt);box-shadow:0 30px 60px -20px rgb(0 0 0 / .5)}
+dialog::backdrop{background:rgb(34 39 43 / .55);backdrop-filter:blur(4px)}
+dialog form{padding:26px;display:grid;gap:14px}
+dialog h2{font:800 36px/1 var(--display);letter-spacing:-.04em;margin:0}
+dialog label{display:grid;gap:6px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+dialog input,dialog select{font:400 16px var(--display);padding:11px 12px;border-radius:10px;border:1px solid #CFC6B6;background:#fff;color:var(--basalt)}
+dialog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
+dialog .ghost{all:unset;cursor:pointer;font:500 13px var(--mono);color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+dialog .done{display:none;line-height:1.6}
+dialog.sent .done{display:block}dialog.sent .fields{display:none}
+
+.loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#EEC9A0;transition:opacity 500ms var(--ease),visibility 0s 500ms}
+.loading.gone{opacity:0;visibility:hidden}
+.loading span{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--basalt)}
+
+@media (max-width:760px){
+  .top{padding:12px 12px}
+  .mark{font-size:19px;padding:9px 12px}
+  .top .btn{padding:11px 14px;font-size:13px}
+  .cb{left:12px;right:12px;width:auto;bottom:12px;padding:16px 18px}
+  .cb h1{font-size:56px}.cb h2{font-size:32px}
+  .cb p{font-size:14.5px}
+  .cb.top-left{top:auto;bottom:12px}
+  .clock b{font-size:40px}
+  .map{width:150px;top:70px;right:12px;bottom:auto;padding:8px}
+  .map .k,.wps{display:none}
+  .room{left:12px;right:12px;width:auto;top:auto;bottom:12px;z-index:26}
+  .tag{font-size:12px;padding:8px 10px 8px 9px}
+}
+
+/* title block on each card (ref: map + record card) */
+.tb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:-22px -24px 14px;padding:9px 24px;
+  border-bottom:1px solid #D8D0C2;font:500 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tb b{font-weight:500;color:var(--basalt)}
+.tb .na{display:flex;align-items:center;gap:6px}
+.tb .na svg{width:18px;height:18px;transition:transform 120ms linear}
+.cb.has-tb .kick{display:none}
+@media (max-width:760px){ .tb{margin:-16px -18px 12px;padding:8px 18px;font-size:10px} }
+/* map chips, lot line, pulse (refs: tag chips, pulse ring) */
+.map .lot{fill:none;stroke:#22272B;stroke-width:1;stroke-dasharray:3 2.5;opacity:.6}
+.map .chip rect{fill:#F7F4EE;stroke:#22272B;stroke-width:.8}
+.map .chip text{font:500 6.5px var(--mono);fill:#22272B}
+.map .chip.seen rect{fill:#22272B}.map .chip.seen text{fill:#F7F4EE}
+.map .chip.now rect{fill:#C2367A;stroke:#C2367A}.map .chip.now text{fill:#fff}
+#camPulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.55}to{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#camPulse{animation:none;opacity:0}}
+.wps button{position:relative}
+.wps button.seen::after{content:"";position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#7F9B62}
+.wps button[aria-current="true"]::after{background:#E59AC0}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><span>Building the model…</span></div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="posters" aria-hidden="true" id="posters"></div>
+
+<header class="top">
+  <a class="mark" href="#" data-go="0" aria-label="Casa Alon, back to the start">Casa Alon<i>.</i></a>
+  <button class="btn" type="button" data-book>Book a viewing</button>
+</header>
+
+<nav class="map" aria-label="Site plan and waypoints">
+  <div class="k"><span>Site plan</span><b id="wpName">Arrive</b></div>
+  <svg viewBox="0 0 180 150" aria-hidden="true">
+    <rect width="180" height="150" rx="8" fill="#E8D9BE"/>
+    <path d="M0 96 C40 90 70 104 100 98 S150 88 180 94 V150 H0Z" fill="#8FB8B0"/>
+    <path d="M0 96 C40 90 70 104 100 98 S150 88 180 94" fill="none" stroke="#F3EADB" stroke-width="4"/>
+    <circle cx="88" cy="62" r="20" fill="#A7B98A"/>
+    <rect x="78" y="56" width="22" height="13" fill="#22272B"/>
+    <rect x="88" y="71" width="9" height="5" fill="#7FB8B4"/>
+    <path d="M93 77 L96 94" stroke="#22272B" stroke-dasharray="2 2"/>
+    <path d="M89 56 L89 30" stroke="#9A6A43" stroke-width="2" stroke-dasharray="3 2"/>
+    <rect class="lot" x="67" y="46" width="44" height="48" rx="2"/>
+    <g transform="translate(16 18)" font-family="Geist Mono" font-size="6" fill="#22272B"><path d="M-7 0 L4 -3.5 L1.5 0 L4 3.5Z" fill="#22272B"/><text x="7" y="2.2">N</text></g>
+    <g id="mapWps"></g>
+    <g id="camMark"><path id="camCone" fill="rgb(194 54 122 / .25)"/><circle id="camPulse" r="4.5" fill="none" stroke="#C2367A" stroke-width="1.5"/><circle id="camDot" r="4.5" fill="#C2367A" stroke="#fff" stroke-width="1.5"/></g>
+  </svg>
+  <div class="wps" id="wps"></div>
+</nav>
+
+<div class="tags" id="tags"></div>
+<aside class="room" id="room" role="dialog" aria-modal="false" aria-labelledby="roomName">
+  <button type="button" id="roomClose" aria-label="Close room">×</button>
+  <p class="lvl" id="roomLvl"></p>
+  <h3 id="roomName"></h3>
+  <p id="roomText"></p>
+</aside>
+
+<main class="copy" id="copy">
+  <section class="cb" data-w="0 0.095" aria-label="Arrive">
+    <p class="kick">A house on a quiet cove · Visayas</p>
+    <h1>Casa Alon<span class="sr">: a three-bedroom beach house in the Visayas</span></h1>
+    <p>Three bedrooms, a plunge pool, and the sea at the end of the garden. Scroll to fly in.</p>
+    <div class="row"><button class="btn" type="button" data-book>Book a viewing</button><small>Price on request</small></div>
+  </section>
+  <section class="cb" data-w="0.115 0.215" aria-label="The land">
+    <p class="kick">01 · The land</p>
+    <h2>Sand, grass and a path to the water.</h2>
+    <p>The lot runs from a shaded garden down to its own end of the beach. The house faces west, so every evening ends over the pool.</p>
+  </section>
+  <section class="cb" data-w="0.25 0.37" aria-label="The house">
+    <p class="kick">02 · The house</p>
+    <h2>Stone below, timber above.</h2>
+    <p>A modern <i>bahay na bato</i>: a coral-stone ground floor that stays cool, and a narra upper floor wrapped in sliding capiz panels that open to the breeze and glow at night.</p>
+  </section>
+  <section class="cb top-left" data-w="0.43 0.565" aria-label="Lift the roof">
+    <p class="kick">03 · Inside</p>
+    <h2>Lift the roof.</h2>
+    <p>Every room, laid open. Tap a room to see what it's for.</p>
+  </section>
+  <section class="cb" data-w="0.595 0.755" aria-label="Follow the light">
+    <p class="kick">04 · The light</p>
+    <h2>Follow the sun.</h2>
+    <div class="clock"><b id="clock">06:00</b><span>sun over Casa Alon</span></div>
+    <ul class="sunlist" id="sunlist">
+      <li data-h="6"><i>06:00</i>Morning light on the kitchen and the back garden.</li>
+      <li data-h="12"><i>12:00</i>The deep roof shades the loggia all afternoon.</li>
+      <li data-h="17"><i>17:30</i>Sunset straight down the pool, into the living room.</li>
+    </ul>
+  </section>
+  <section class="cb" data-w="0.78 0.885" aria-label="The cove">
+    <p class="kick">05 · The cove</p>
+    <h2>Your end of the beach.</h2>
+    <p>A sandy path from the pool deck to the water. A quiet cove, shallow enough for morning swims.</p>
+  </section>
+  <section class="cb final" data-w="0.93 1.01" aria-label="Book a viewing">
+    <p class="kick">06 · Arrive</p>
+    <h2>Come and see it.</h2>
+    <p>Price on request. Viewings in person or by video call.</p>
+    <div class="row"><button class="btn" type="button" data-book>Book a viewing</button></div>
+    <p class="door-hint">Or knock: the front door opens the booking too.</p>
+    <p class="fine">Casa Alon is a concept property made for a portfolio. The house, the cove and all details are illustrative.</p>
+  </section>
+</main>
+
+<div class="spacer" id="spacer" aria-hidden="true"></div>
+
+<dialog id="bookDlg" aria-labelledby="bookTitle">
+  <form method="dialog" id="bookForm">
+    <h2 id="bookTitle">Book a viewing</h2>
+    <div class="fields" style="display:grid;gap:14px">
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>How <select name="how"><option>In person</option><option>Video call</option></select></label>
+      <div class="row"><button class="ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" value="send">Book a viewing</button></div>
+    </div>
+    <div class="done"><p><b>Demo only.</b> Casa Alon is a concept property, so nothing was sent and no viewing was booked.</p><div class="row"><span></span><button class="btn" value="close">Close</button></div></div>
+  </form>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

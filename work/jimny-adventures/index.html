@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jimny Adventures PH · Camping Jimnys for rent</title>
+<meta name="description" content="Camping-ready Suzuki Jimnys for rent in the Philippines. Rooftop tent, awning and gear included. Weekend, week or month.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231C2118'/><rect x='7' y='12' width='18' height='10' rx='2' fill='%23E3B505'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="preload" as="image" href="assets/hero-car.png">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#1C2118; --sc-surface:#262C21;
+  --sc-ink:#EDE6D6;    --sc-ink-soft:#AFB29E;
+  --sc-accent:#E3B505; --sc-accent-ink:#17160F;
+  --sc-font-display:"Big Shoulders Display",system-ui,sans-serif;
+  --sc-font-text:"IBM Plex Mono",ui-monospace,monospace;
+  --sc-font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sc-shadow-color: 90 20% 4%;
+  --sand:#E7DFCC; --sand-ink:#1B1D15; --sand-soft:#575A48;
+  --bar-h:64px;
+}
+html{scroll-padding-top:var(--bar-h)}
+body{font-size:15px;letter-spacing:-.005em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------------------------------------------------------------- bar -- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:var(--sc-z-chrome);height:var(--bar-h);
+  display:flex;align-items:center;gap:var(--sc-5);padding-inline:var(--sc-gutter);
+  background:color-mix(in oklab,var(--sc-canvas) 78%,transparent);backdrop-filter:blur(10px) saturate(1.1);
+  border-bottom:1px solid var(--sc-hairline)}
+.mark{font:900 22px/1 var(--sc-font-display);letter-spacing:.01em;text-transform:uppercase;color:var(--sc-ink);text-decoration:none;white-space:nowrap}
+.mark b{color:var(--sc-accent);font-weight:900}
+.index{display:flex;gap:2px;list-style:none;padding:0;margin:0}
+.bar > .book{margin-left:auto}
+.index a{display:flex;gap:6px;align-items:baseline;padding:8px 10px;border-radius:var(--sc-r-sm);
+  font:500 12px/1 var(--sc-font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sc-ink-soft);text-decoration:none;
+  transition:color 160ms var(--sc-ease-out),background-color 160ms var(--sc-ease-out)}
+.index a span{color:var(--sc-ink);opacity:.55}
+.index a:hover,.index a[aria-current="true"]{color:var(--sc-ink);background:color-mix(in oklab,var(--sc-ink) 8%,transparent)}
+.index a[aria-current="true"] span{color:var(--sc-accent);opacity:1}
+.book{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--sc-r-sm);border:0;cursor:pointer;
+  background:var(--sc-accent);color:var(--sc-accent-ink);font:600 13px/1 var(--sc-font-mono);text-transform:uppercase;letter-spacing:.06em;
+  text-decoration:none;white-space:nowrap;box-shadow:var(--sc-e1);transition:transform 120ms var(--sc-ease-out),background-color 160ms var(--sc-ease-out)}
+.book:hover{background:#F0C21A}
+.book:active{transform:translateY(1px) scale(.98)}
+.book:focus-visible{outline:2px solid var(--sc-accent);outline-offset:3px}
+@media (max-width:980px){
+  .bar{gap:var(--sc-3)}
+  .index{position:fixed;top:var(--bar-h);left:0;right:0;margin:0;overflow-x:auto;scrollbar-width:none;
+    padding:6px var(--sc-gutter);background:color-mix(in oklab,var(--sc-canvas) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--sc-hairline)}
+  .index::-webkit-scrollbar{display:none}
+  .index a{padding:8px 10px;white-space:nowrap}
+  .bar .book{margin-left:auto;padding:11px 14px}
+}
+@media (max-width:420px){ .mark{font-size:19px} }
+
+/* ---------------------------------------------------- label schema ---- */
+.label{font:400 13px/1.7 var(--sc-font-mono);color:var(--sc-ink)}
+.label h3,.label .n{font:800 clamp(26px,2.4vw,34px)/.95 var(--sc-font-display);text-transform:uppercase;letter-spacing:.005em;margin:0 0 10px}
+.label .n i,.label h3 i{font-style:normal;color:var(--sc-accent);margin-right:.25em}
+.label dl{display:grid;grid-template-columns:auto 1fr;gap:1px 18px;margin:0}
+.label dt{color:var(--sc-ink-soft)} .label dd{margin:0}
+.label dd.price{font-weight:600}
+
+/* -------------------------------------------------------------- hero -- */
+.hero .sc-stage{background:#11150E}
+.frame{position:absolute;left:50%;top:50%;width:max(100vw,150svh);aspect-ratio:3/2;transform:translate(-50%,-50%)}
+.frame--m{display:none;width:max(100vw,50svh);aspect-ratio:1/2}
+.plane{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.hero{--q:var(--sc-p,0)}
+/* Plate and cut-out share one origin (the tyre contact line) and start at the
+   same scale, so the photo's own Jimny sits exactly under the cut-out. The
+   cut-out then only grows and rises less than the plate, so it always covers
+   the plate's car: no ghost. */
+.hero{--plate-s:1.06;--car-s:1.07;--car-x:0;--car-y:0}
+.p-plate{transform:translate3d(0,calc(var(--q)*-3%),0) scale(calc(var(--plate-s) - var(--q)*.02));transform-origin:50% 84%}
+.p-car{transform:translate3d(calc(var(--car-x)*1%),calc(var(--car-y)*1% + var(--q)*-1.5%),0) scale(calc(var(--car-s) + var(--q)*.08));transform-origin:50% 84%;
+  filter:drop-shadow(0 24px 30px rgb(10 12 8 / .45))}
+.headline{position:absolute;left:0;right:0;top:calc(var(--bar-h) + 8svh);text-align:center;z-index:2;margin:0;pointer-events:none;
+  font:900 clamp(88px,17.5vw,300px)/.8 var(--sc-font-display);text-transform:uppercase;letter-spacing:-.01em;color:#F3EEDF;
+  text-shadow:0 2px 30px rgb(15 20 12 / .25);
+  transform:translate3d(0,calc(var(--q)*16svh),0) scale(calc(1 - var(--q)*.12));opacity:calc(1 - var(--q)*.35)}
+.headline .w2{color:var(--sc-accent)}
+.mist{position:absolute;inset:auto -20% 6% -20%;height:34%;z-index:4;pointer-events:none;
+  background:radial-gradient(60% 60% at 30% 60%,rgb(220 222 210 / .32),transparent 70%),radial-gradient(50% 50% at 75% 70%,rgb(220 222 210 / .22),transparent 70%);
+  filter:blur(18px);transform:translate3d(calc(var(--q)*8%),0,0)}
+.hero .scrim{position:absolute;inset:auto 0 0 0;height:46%;z-index:5;pointer-events:none;
+  background:linear-gradient(to top,rgb(17 21 14 / .86),rgb(17 21 14 / .55) 42%,transparent)}
+.hero-copy{position:absolute;z-index:6;left:var(--sc-gutter);right:var(--sc-gutter);bottom:max(5svh,28px);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sc-6)}
+.hero-copy .lede{max-width:34ch;font:400 15px/1.6 var(--sc-font-mono);color:var(--sc-ink)}
+.hero-copy .lede strong{font-weight:600}
+.hero .label{padding:16px 18px;min-width:300px;border-radius:var(--sc-r-sm);background:rgb(22 27 18 / .72);backdrop-filter:blur(8px);
+  border:1px solid var(--sc-hairline);box-shadow:var(--sc-e2),var(--sc-edge)}
+@media (max-width:760px){
+  .frame--d{display:none} .frame--m{display:block}
+  .frame--m .plane{transform-origin:50% 76%}
+  /* Roof rack sits at 47.5% of the phone plate; the headline's lower third tucks behind it. */
+  .headline{font-size:clamp(64px,23vw,120px);line-height:.84;top:calc(50% - .025 * max(200vw,100svh) - .64em)}
+  .hero .label dl > :not(:nth-last-child(-n+2)){display:none}
+  .hero .label .n{margin-bottom:6px}
+  .hero-copy .lede{font-size:14px}
+  .hero-copy{flex-direction:column;align-items:stretch;gap:var(--sc-4)}
+  .hero .label{min-width:0}
+  .hero .scrim{height:62%}
+}
+
+/* --------------------------------------------------------- the rail -- */
+.garage .sc-stage{display:flex;align-items:center}
+.rail{gap:clamp(20px,3vw,48px);padding-inline:var(--sc-gutter);align-items:center;padding-top:var(--bar-h)}
+.rail > *{flex:0 0 auto}
+.rail-lead{width:min(30rem,78vw)}
+.rail-lead h2{font:900 clamp(56px,7vw,112px)/.86 var(--sc-font-display);text-transform:uppercase;margin:0 0 18px;text-wrap:balance}
+.rail-lead p{max-width:34ch;color:var(--sc-ink-soft);line-height:1.65}
+.build{display:grid;grid-template-columns:auto auto;align-items:end;gap:22px}
+.build figure{margin:0;width:min(34vw,70svh * .8);aspect-ratio:4/5;border-radius:var(--sc-r-sm);overflow:hidden;box-shadow:var(--sc-e3)}
+.build img{width:100%;height:100%;object-fit:cover;display:block}
+.build .label{width:min(19rem,60vw);padding-bottom:6px}
+.rail-note{width:min(22rem,70vw);border-left:2px solid var(--sc-accent);padding-left:20px}
+.rail-note p{font:800 clamp(30px,3vw,44px)/1 var(--sc-font-display);text-transform:uppercase;margin:0 0 10px}
+.rail-note small{color:var(--sc-ink-soft);font-size:13px}
+@media (prefers-reduced-motion:no-preference){
+  .garage .build{opacity:calc(.55 + .45 * clamp(0, (var(--sc-p,0) * 3 - var(--i) + 1.2), 1))}
+}
+@media (max-width:760px){
+  .build{grid-template-columns:1fr;gap:14px}
+  .build figure{width:min(74vw,46svh * .8)}
+  .build .label{width:min(74vw,22rem)}
+  .rail{align-items:flex-start;padding-top:calc(var(--bar-h) + 70px)}
+  .rail-lead{width:78vw;align-self:center}
+}
+
+/* ------------------------------------------------------- the silence -- */
+.silence{padding-block:clamp(5rem,12vw,10rem)}
+.silence .sc-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,7rem);align-items:end}
+.silence figure{margin:0;aspect-ratio:636/1024;max-height:86svh;border-radius:var(--sc-r-sm);overflow:hidden}
+.silence img{width:100%;height:100%;object-fit:cover;display:block}
+.silence p{font:800 clamp(44px,6.2vw,96px)/.9 var(--sc-font-display);text-transform:uppercase;text-wrap:balance;margin:0 0 6svh}
+.silence p span{display:block;color:var(--sc-ink-soft)}
+@media (max-width:760px){ .silence .sc-wrap{grid-template-columns:1fr} .silence figure{max-height:70svh;width:82%} .silence p{margin:0} }
+
+/* ---------------------------------------------------------- make camp -- */
+.camp{--q:var(--sc-p,0);
+  --w:clamp(0, (var(--q) - .16) / .42, 1);
+  --d:clamp(0, (var(--q) - .6) / .26, 1)}
+.camp .sc-stage{background:#0F120C}
+.camp .frame{width:max(100vw,150svh)}
+.camp .bare{opacity:clamp(0, (1 - var(--w)) * 20, 1);transform:scale(calc(1.02 + var(--w) * .1));transform-origin:50% 92%;filter:saturate(.9)}
+.built-wrap{position:absolute;inset:0;clip-path:inset(calc((1 - var(--w)) * 100%) 0 0 0);
+  transform:scale(calc(1.1 - var(--w) * .08));transform-origin:50% 88%;will-change:transform,clip-path}
+.camp .built{filter:brightness(calc(1 - var(--d) * .5)) saturate(calc(1 - var(--d) * .25)) contrast(calc(1 + var(--d) * .08));will-change:auto}
+.hinge{position:absolute;left:0;right:0;height:2px;background:var(--sc-accent);box-shadow:0 0 0 1px rgb(23 22 15 / .25);
+  top:calc((1 - var(--w)) * 100%);opacity:calc(min(var(--w) * 12, 1) * min((1 - var(--w)) * 12, 1))}
+.dusk{position:absolute;inset:0;pointer-events:none;opacity:var(--d);
+  background:linear-gradient(to bottom,rgb(38 52 92 / .55),rgb(30 34 58 / .25) 55%,rgb(12 14 20 / .35))}
+.glow{position:absolute;left:4%;top:24%;width:76%;height:46%;pointer-events:none;opacity:var(--d);mix-blend-mode:screen;
+  background:radial-gradient(55% 60% at 50% 30%,rgb(255 186 92 / .55),transparent 70%)}
+.lights{position:absolute;inset:0;pointer-events:none}
+.lights i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFD27A;
+  box-shadow:0 0 10px 3px rgb(255 190 90 / .7);opacity:clamp(0, (var(--d) - var(--k) * .06) * 3, 1)}
+.camp-copy{position:absolute;z-index:6;left:var(--sc-gutter);top:calc(var(--bar-h) + 6svh);max-width:30rem}
+.camp-copy h2{font:900 clamp(56px,7.4vw,124px)/.84 var(--sc-font-display);text-transform:uppercase;margin:0 0 14px;
+  text-shadow:0 2px 24px rgb(10 12 8 / .45)}
+.camp-copy > p{max-width:30ch;line-height:1.6;text-shadow:0 1px 12px rgb(10 12 8 / .8)}
+.camp .scrim{position:absolute;inset:0 auto 0 0;width:min(46rem,70vw);z-index:5;pointer-events:none;
+  background:linear-gradient(to right,rgb(14 18 11 / .78),rgb(14 18 11 / .45) 55%,transparent)}
+.kit{position:absolute;z-index:6;right:var(--sc-gutter);bottom:max(5svh,28px);width:min(21rem,80vw);
+  padding:16px 18px;border-radius:var(--sc-r-sm);background:rgb(20 24 16 / .78);backdrop-filter:blur(8px);border:1px solid var(--sc-hairline);box-shadow:var(--sc-e2),var(--sc-edge)}
+.kit .clock{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--sc-hairline);padding-bottom:10px;margin-bottom:10px}
+.kit .clock b{font:800 40px/1 var(--sc-font-display);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.kit .clock span{color:var(--sc-ink-soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kit ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.kit li{display:flex;gap:10px;align-items:center;color:var(--sc-ink-soft);transition:color 200ms var(--sc-ease-out)}
+.kit li::before{content:"";width:12px;height:12px;border:1.5px solid currentColor;border-radius:3px;flex:none;transition:background-color 200ms var(--sc-ease-out)}
+.kit li.on{color:var(--sc-ink)}
+.kit li.on::before{background:var(--sc-accent);border-color:var(--sc-accent)}
+@media (max-width:760px){
+  .camp .scrim{inset:0 0 auto 0;width:auto;height:58%;background:linear-gradient(to bottom,rgb(14 18 11 / .85),rgb(14 18 11 / .45) 60%,transparent)}
+  .camp-copy{right:var(--sc-gutter);top:calc(var(--bar-h) + 52px + 3svh)}
+  .camp .frame{width:205vw;top:auto;bottom:15svh;transform:translateX(-46%)}
+  .camp-copy h2{font-size:clamp(48px,15vw,80px)}
+  .kit{left:var(--sc-gutter);right:var(--sc-gutter);width:auto;padding:12px 14px}
+  .kit ul{grid-template-columns:1fr 1fr}
+  .kit .clock b{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){ .camp{--w:1;--d:.75} .hinge{display:none} }
+
+/* --------------------------------------------------------------- spec -- */
+.spec .sc-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.spec figure{margin:0}
+.spec figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--sc-r-sm);display:block;box-shadow:var(--sc-e3)}
+.spec figcaption{margin-top:12px;font-size:12px;color:var(--sc-ink-soft)}
+.spec h2{font:900 clamp(48px,5.6vw,92px)/.88 var(--sc-font-display);text-transform:uppercase;margin:0 0 14px;text-wrap:balance}
+.spec .intro{color:var(--sc-ink-soft);max-width:44ch;margin:0 0 var(--sc-7)}
+.plate{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--sc-hairline-strong)}
+.plate > div{padding:18px 0 18px;border-bottom:1px solid var(--sc-hairline)}
+.plate > div:nth-child(odd){padding-right:18px;border-right:1px solid var(--sc-hairline)}
+.plate > div:nth-child(even){padding-left:22px}
+.plate b{display:block;font:800 clamp(44px,4.4vw,68px)/1 var(--sc-font-display);font-variant-numeric:tabular-nums}
+.plate b small{font-size:.42em;font-weight:600;margin-left:4px;color:var(--sc-ink-soft)}
+.plate > div > span{font-size:12.5px;color:var(--sc-ink-soft);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:760px){ .spec .sc-wrap{grid-template-columns:1fr} .spec figure{order:2} }
+
+/* ------------------------------------------------------------ vintage -- */
+.vintage .sc-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.vintage .stagewrap{position:relative;perspective:1200px}
+.vintage [data-sc-tilt]{border-radius:var(--sc-r-sm);overflow:hidden;box-shadow:var(--sc-e3)}
+.vintage [data-sc-tilt] img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.vintage .label{max-width:24rem}
+.vintage .label p{color:var(--sc-ink-soft);margin:16px 0 0;line-height:1.6}
+@media (max-width:760px){ .vintage .sc-wrap{grid-template-columns:1fr} }
+
+/* --------------------------------------------------------------- book -- */
+.booking{padding-bottom:0}
+.ticket{background:var(--sand);color:var(--sand-ink);border-radius:var(--sc-r-sm);box-shadow:var(--sc-e3);
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.ticket .l{padding:clamp(24px,4vw,48px);border-right:1px dashed rgb(27 29 21 / .35)}
+.ticket .r{padding:clamp(24px,4vw,48px)}
+.ticket .n{font:900 clamp(44px,5vw,80px)/.86 var(--sc-font-display);text-transform:uppercase;margin:0 0 14px}
+.ticket .n i{font-style:normal;color:#8A5A12;margin-right:.2em}
+.ticket p{color:var(--sand-soft);line-height:1.6;max-width:36ch}
+.field{margin-top:28px}
+.field label,.field .lab{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sand-soft);margin-bottom:10px}
+.field output{font:800 34px/1 var(--sc-font-display);color:var(--sand-ink);letter-spacing:.01em}
+input[type=range]{width:100%;accent-color:#1B1D15;height:28px}
+.field .toggle{display:flex;justify-content:flex-start;gap:10px;text-transform:none;letter-spacing:0;color:var(--sand-ink);align-items:center;font-size:13px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:#1B1D15}
+.pkgs{list-style:none;margin:0;padding:0;border-top:1px solid rgb(27 29 21 / .25)}
+.pkg{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:16px 14px;border-bottom:1px solid rgb(27 29 21 / .18);border-radius:4px;
+  transition:background-color 200ms var(--sc-ease-out)}
+.pkg h3{font:800 26px/1 var(--sc-font-display);text-transform:uppercase;margin:0}
+.pkg .pr{font:800 26px/1 var(--sc-font-display);text-align:right;font-variant-numeric:tabular-nums}
+.pkg .pr small{font:500 12px/1 var(--sc-font-mono);color:var(--sand-soft)}
+.pkg ul{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sand-soft)}
+.pkg.match{background:#1B1D15;color:var(--sand)}
+.pkg.match ul,.pkg.match .pr small{color:#C9C3AE}
+.pkg .why{display:none;grid-column:1/-1;font-size:12px;color:var(--sc-accent);margin-top:4px}
+.pkg.match .why{display:block}
+.ticket .act{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+.ticket .act small{color:var(--sand-soft);font-size:12px}
+.ticket .book{background:#1B1D15;color:var(--sc-accent)}
+.ticket .book:hover{background:#2A2D21}
+.ticket .book:focus-visible{outline-color:#1B1D15}
+@media (max-width:860px){ .ticket{grid-template-columns:1fr} .ticket .l{border-right:0;border-bottom:1px dashed rgb(27 29 21 / .35)} }
+
+footer.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:40px 32px;margin-top:clamp(3rem,8vw,6rem);
+  border-top:1px solid var(--sc-hairline);font-size:12px;color:var(--sc-ink-soft)}
+footer.foot .mark{font-size:18px}
+
+dialog{border:0;padding:0;border-radius:var(--sc-r-sm);background:var(--sand);color:var(--sand-ink);width:min(30rem,calc(100vw - 32px));box-shadow:var(--sc-e3)}
+dialog::backdrop{background:rgb(12 14 9 / .7);backdrop-filter:blur(4px)}
+dialog form{padding:28px;display:grid;gap:14px}
+dialog h2{font:900 40px/.9 var(--sc-font-display);text-transform:uppercase;margin:0}
+dialog label{display:grid;gap:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sand-soft)}
+dialog input{font:400 15px/1.4 var(--sc-font-mono);padding:10px 12px;border:1px solid rgb(27 29 21 / .35);border-radius:4px;background:#F3EEE0;color:var(--sand-ink)}
+dialog input:focus-visible{outline:2px solid #1B1D15;outline-offset:1px}
+dialog .row{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:6px}
+dialog .ghost{background:none;border:0;font:500 13px var(--sc-font-mono);color:var(--sand-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+dialog .sent{display:none;font-size:14px;line-height:1.6}
+dialog.done .sent{display:block} dialog.done .fields{display:none}
+dialog .book{background:#1B1D15;color:var(--sc-accent)}
+</style>
+</head>
+<body>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Jimny Adventures PH, back to top">Jimny Adventures <b>PH</b></a>
+  <nav aria-label="Builds">
+    <ul class="index">
+      <li><a href="#b01"><span>01</span>Extreme</a></li>
+      <li><a href="#b02"><span>02</span>Heritage</a></li>
+      <li><a href="#b03"><span>03</span>Beach</a></li>
+      <li><a href="#b04"><span>04</span>Camper</a></li>
+      <li><a href="#b05"><span>05</span>Vintage</a></li>
+    </ul>
+  </nav>
+  <a class="book" href="#book">Book a Jimny</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 · ARRIVE: four planes. Plate, headline, car, mist. -->
+  <section id="b01" class="hero" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#1C2118" data-build="0">
+    <div data-sc-stage>
+      <div class="frame frame--d" aria-hidden="true">
+        <img class="plane p-plate" src="assets/hero.jpg" alt="" width="1536" height="1024">
+      </div>
+      <div class="frame frame--m" aria-hidden="true">
+        <img class="plane p-plate" src="assets/hero-m.jpg" alt="" width="1000" height="2000">
+      </div>
+      <h1 class="headline"><span class="sr">Jimny Adventures PH. </span>Go <span class="w2">further</span></h1>
+      <div class="frame frame--d" style="z-index:3">
+        <img class="plane p-car" src="assets/hero-car.png" alt="A dark green Suzuki Jimny with a roof rack and light bar on a misty forest road" width="1536" height="1024">
+      </div>
+      <div class="frame frame--m" style="z-index:3" aria-hidden="true">
+        <img class="plane p-car" src="assets/hero-car-m.png" alt="" width="1000" height="2000">
+      </div>
+      <div class="mist" aria-hidden="true"></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="lede"><strong>Camping Jimnys for rent in the Philippines.</strong> Rooftop tent, awning and the gear, already fitted. You bring the weekend.</p>
+        <div class="label" aria-label="Build 01">
+          <p class="n"><i>01</i>Extreme Terrain</p>
+          <dl>
+            <dt>Terrain</dt><dd>Mud, rock, river beds</dd>
+            <dt>Sleeps</dt><dd>2, roof tent</dd>
+            <dt>Kit</dt><dd>Light bar, recovery boards</dd>
+            <dt>Best for</dt><dd>Mt. Pulag, Sagada back roads</dd>
+            <dt>From</dt><dd class="price">₱2,400 / day</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · RANGE: the garage walk -->
+  <section class="garage" data-sc-act="pan" data-sc-span="2.2" data-sc-drift="#20261C">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail-lead">
+          <h2>Five builds. One key.</h2>
+          <p>Every Jimny leaves with a roof tent, a full tank and a camp kit. The build decides the road.</p>
+        </div>
+        <article class="build" id="b02" style="--i:1" data-build="1">
+          <figure><img src="assets/heritage.jpg" alt="A stock olive green Jimny on a dirt road through pine trees" width="819" height="1024" loading="lazy"></figure>
+          <div class="label">
+            <h3><i>02</i>Heritage Trail</h3>
+            <dl>
+              <dt>Terrain</dt><dd>Paved and gravel</dd>
+              <dt>Sleeps</dt><dd>2, roof tent</dd>
+              <dt>Kit</dt><dd>Roof rack, cooler, road atlas</dd>
+              <dt>Best for</dt><dd>Vigan, Banaue, Batad</dd>
+              <dt>From</dt><dd class="price">₱1,900 / day</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="build" id="b03" style="--i:2" data-build="2">
+          <figure><img src="assets/beach.jpg" alt="A teal Jimny with surfboards on the roof parked on a sunny beach" width="819" height="1024" loading="lazy"></figure>
+          <div class="label">
+            <h3><i>03</i>Beach Cruiser</h3>
+            <dl>
+              <dt>Terrain</dt><dd>Sand and coast roads</dd>
+              <dt>Sleeps</dt><dd>2, roof tent</dd>
+              <dt>Kit</dt><dd>Surf rack, awning, shower bag</dd>
+              <dt>Best for</dt><dd>Baler, La Union, Zambales</dd>
+              <dt>From</dt><dd class="price">₱2,100 / day</dd>
+            </dl>
+          </div>
+        </article>
+        <aside class="rail-note">
+          <p>Build 04 makes camp on its own.</p>
+          <small>Keep scrolling. It's past the end of the road.</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · SILENCE: the empty road -->
+  <section class="silence sc-section" data-sc-drift="#151910">
+    <div class="sc-wrap">
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.12 0.5">
+        <img src="assets/road.jpg" alt="An empty dirt road curving into a pine forest" width="636" height="1024" loading="lazy">
+      </figure>
+      <p data-sc-in>The road ends. <span>The trip doesn't.</span></p>
+    </div>
+  </section>
+
+  <!-- 4 · MAKE CAMP: the peak -->
+  <section id="b04" class="camp" data-sc-act="pin" data-sc-span="2.8" data-sc-drift="#14170F" data-build="3">
+    <div data-sc-stage>
+      <div class="frame" aria-hidden="true">
+        <img class="plane bare" src="assets/camp-bare.jpg" alt="" width="1536" height="1024" loading="lazy">
+        <div class="built-wrap">
+          <img class="plane built" src="assets/camp-built.jpg" alt="" width="1536" height="1024" loading="lazy">
+          <div class="glow"></div>
+          <div class="dusk"></div>
+          <div class="lights">
+            <i style="left:2%;top:27%;--k:0"></i><i style="left:9%;top:26.6%;--k:1"></i><i style="left:16%;top:26.3%;--k:2"></i>
+            <i style="left:23%;top:26.1%;--k:3"></i><i style="left:64%;top:27%;--k:4"></i><i style="left:69%;top:29.6%;--k:5"></i>
+            <i style="left:74%;top:32.4%;--k:6"></i><i style="left:78%;top:35.2%;--k:7"></i>
+          </div>
+          <div class="hinge"></div>
+        </div>
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="camp-copy">
+        <h2><span style="color:var(--sc-accent)">04</span> Wilderness Camper</h2>
+        <p>Park it, and the camp comes off the roof. Tent, awning, chairs, cooler and lights, in the order you'd set them up.</p>
+      </div>
+      <div class="kit" role="group" aria-label="Camp setup checklist">
+        <div class="clock"><b id="clock">00:00</b><span>Setup time</span></div>
+        <ul id="kit">
+          <li data-at=".30">Cooler and table</li>
+          <li data-at=".38">Two camp chairs</li>
+          <li data-at=".46">Side awning</li>
+          <li data-at=".55">Roof tent</li>
+          <li data-at=".72">String lights</li>
+          <li data-at=".88">Dinner</li>
+        </ul>
+      </div>
+      <p class="sr">The Wilderness Camper sleeps two in a roof tent and comes with an awning, stove, two chairs, a cooler and string lights. Best for Sagada and Kalinga. From ₱2,600 per day.</p>
+    </div>
+  </section>
+
+  <!-- 5 · SPEC: plain facts -->
+  <section class="spec sc-section" data-sc-drift="#20271C">
+    <div class="sc-wrap">
+      <figure data-sc-in>
+        <img src="assets/extreme.jpg" alt="A dark Jimny with jerry cans and recovery boards on a rocky canyon track at sunset" width="819" height="1024" loading="lazy">
+        <figcaption>Build 01 on the rough stuff.</figcaption>
+      </figure>
+      <div data-sc-in>
+        <h2>Small car. Serious frame.</h2>
+        <p class="intro">Every build starts as a stock Suzuki Jimny: ladder frame, low-range 4x4, and short enough to park anywhere a tricycle fits.</p>
+        <div class="plate">
+          <div><b><span data-sc-count="0 210">210</span><small>mm</small></b><span>Ground clearance</span></div>
+          <div><b><span data-sc-count="0 37">37</span><small>°</small></b><span>Approach angle</span></div>
+          <div><b><span data-sc-count="0 49">49</span><small>°</small></b><span>Departure angle</span></div>
+          <div><b>4.9<small>m</small></b><span>Turning radius</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · VINTAGE: an object to pick up -->
+  <section id="b05" class="vintage sc-section" data-sc-drift="#232619" data-build="4">
+    <div class="sc-wrap">
+      <div class="stagewrap">
+        <div data-sc-tilt="5"><img src="assets/vintage.jpg" alt="A light blue Jimny with a cream roof, steel wheels and a retro grille, parked on a sandy coastal track at dusk" width="1536" height="1024" loading="lazy"></div>
+      </div>
+      <div class="label" data-sc-in>
+        <h3><i>05</i>Vintage Explorer</h3>
+        <dl>
+          <dt>Terrain</dt><dd>Easy roads, slow days</dd>
+          <dt>Sleeps</dt><dd>2, roof tent</dd>
+          <dt>Kit</dt><dd>Steel wheels, picnic set, cassette deck</dd>
+          <dt>Best for</dt><dd>Tagaytay, Batangas coast</dd>
+          <dt>From</dt><dd class="price">₱2,200 / day</dd>
+        </dl>
+        <p>The one people wave at. Same frame and the same roof tent as the others, wearing its grandfather's clothes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · BOOK: a ticket, typeset like a label -->
+  <section id="book" class="booking sc-section" data-sc-drift="#1C2118">
+    <div class="sc-wrap">
+      <div class="ticket" data-sc-in>
+        <div class="l">
+          <h2 class="n">Your trip</h2>
+          <p>Tell us how long you're out and we'll match the package. Any build, any package.</p>
+          <div class="field">
+            <label for="days"><span>Days on the road</span><output id="daysOut" for="days">3</output></label>
+            <input id="days" type="range" min="2" max="30" value="3" aria-describedby="daysHint">
+            <small id="daysHint" style="font-size:12px;color:var(--sand-soft)">2 to 30 days</small>
+          </div>
+          <div class="field">
+            <label class="toggle"><input id="oneway" type="checkbox"> Drop it off somewhere else (one-way)</label>
+          </div>
+        </div>
+        <div class="r">
+          <ul class="pkgs" id="pkgs">
+            <li class="pkg" data-max="3">
+              <h3>Weekend Escape</h3><div class="pr">₱13,900 <small>/ Fri to Sun</small></div>
+              <ul><li>300 km</li><li>Basic insurance</li><li>24/7 roadside</li><li>One-way OK</li></ul>
+              <p class="why">Your match.</p>
+            </li>
+            <li class="pkg" data-max="7">
+              <h3>Week Explorer</h3><div class="pr">₱32,900 <small>/ 7 days</small></div>
+              <ul><li>700 km</li><li>Comprehensive insurance</li><li>Free camp kit</li><li>One-way OK</li></ul>
+              <p class="why">Your match.</p>
+            </li>
+            <li class="pkg" data-max="30">
+              <h3>Adventure Month</h3><div class="pr">₱99,000 <small>/ 30 days</small></div>
+              <ul><li>3,000 km</li><li>Premium insurance</li><li>Free camp kit</li><li>Free roof rack</li></ul>
+              <p class="why">Your match.</p>
+            </li>
+          </ul>
+          <div class="act">
+            <button class="book" type="button" id="openBook">Book a Jimny</button>
+            <small id="summary">Weekend Escape · 3 days · return to pickup</small>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <a class="mark" href="#top">Jimny Adventures <b>PH</b></a>
+        <span>Concept site for a portfolio. Prices, kits and labels are sample data. Specs: Suzuki Jimny (JB74) published figures.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="bookDlg" aria-labelledby="dlgTitle">
+  <form method="dialog" id="bookForm">
+    <h2 id="dlgTitle">Book a Jimny</h2>
+    <div class="fields" style="display:grid;gap:14px">
+      <p id="dlgSummary" style="font-size:13px;color:var(--sand-soft);margin:0"></p>
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Pickup date <input name="date" type="date" required></label>
+      <div class="row">
+        <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="book" id="sendBtn" value="send">Book a Jimny</button>
+      </div>
+    </div>
+    <div class="sent">
+      <p><strong>Demo only.</strong> This is a concept site, so nothing was sent and no booking was made.</p>
+      <div class="row"><span></span><button class="book" value="close">Close</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Make camp: clock and checklist follow the act's progress. */
+  var camp = document.querySelector('.camp');
+  var clock = document.getElementById('clock');
+  var items = [].slice.call(document.querySelectorAll('#kit li'));
+  var lastP = -1;
+  function tickCamp() {
+    var p = reduce ? 1 : parseFloat(camp.style.getPropertyValue('--sc-p')) || 0;
+    if (Math.abs(p - lastP) > 0.001) {
+      lastP = p;
+      var t = Math.max(0, Math.min(1, (p - 0.16) / 0.72));
+      var secs = Math.round(t * 360);
+      clock.textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
+      items.forEach(function (li) { li.classList.toggle('on', p >= parseFloat(li.dataset.at)); });
+    }
+    requestAnimationFrame(tickCamp);
+  }
+  requestAnimationFrame(tickCamp);
+
+  /* Build index: mark the build in view. */
+  var links = {};
+  document.querySelectorAll('.index a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var builds = [].slice.call(document.querySelectorAll('[data-build]'));
+  function current() {
+    var mid = innerHeight * 0.5, best = null;
+    builds.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var inView = el.closest('.garage') ? (r.left < innerWidth * 0.6 && r.right > innerWidth * 0.3 && el.closest('.garage').getBoundingClientRect().top <= 1 && el.closest('.garage').getBoundingClientRect().bottom >= innerHeight)
+                                         : (r.top <= mid && r.bottom >= mid);
+      if (inView) best = el.id;
+    });
+    Object.keys(links).forEach(function (k) { links[k].setAttribute('aria-current', k === best ? 'true' : 'false'); });
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(current); }, { passive: true });
+  current();
+
+  /* Rail builds live inside a horizontal pan, so a jump has to land at the
+     scroll position where the rail shows them. */
+  document.querySelectorAll('.index a[href="#b02"], .index a[href="#b03"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var g = document.querySelector('.garage');
+      if (reduce) return;
+      e.preventDefault();
+      var frac = a.getAttribute('href') === '#b02' ? 0.32 : 0.7;
+      var top = g.getBoundingClientRect().top + scrollY + (g.offsetHeight - innerHeight) * frac;
+      scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  /* Trip planner */
+  var days = document.getElementById('days'), out = document.getElementById('daysOut');
+  var oneway = document.getElementById('oneway'), summary = document.getElementById('summary');
+  var pkgs = [].slice.call(document.querySelectorAll('.pkg'));
+  function plan() {
+    var d = +days.value; out.textContent = d;
+    var pick = pkgs.find(function (p) { return d <= +p.dataset.max; }) || pkgs[pkgs.length - 1];
+    pkgs.forEach(function (p) { p.classList.toggle('match', p === pick); });
+    summary.textContent = pick.querySelector('h3').textContent + ' · ' + d + (d === 1 ? ' day' : ' days') + ' · ' + (oneway.checked ? 'one-way drop-off' : 'return to pickup');
+  }
+  days.addEventListener('input', plan); oneway.addEventListener('change', plan); plan();
+
+  /* Mock booking: says plainly that nothing is sent. */
+  var dlg = document.getElementById('bookDlg'), form = document.getElementById('bookForm');
+  document.getElementById('openBook').addEventListener('click', function () {
+    dlg.classList.remove('done'); form.reset();
+    document.getElementById('dlgSummary').textContent = summary.textContent + '. Sample prices.';
+    dlg.showModal();
+  });
+  form.addEventListener('submit', function (e) {
+    if (e.submitter && e.submitter.value === 'send') { e.preventDefault(); dlg.classList.add('done'); }
+  });
+})();
+</script>
+</body>
+</html>

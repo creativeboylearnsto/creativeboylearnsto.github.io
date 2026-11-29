@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban House · Tectonic Architects</title>
+<meta name="description" content="An urban house by Tectonic Architects, feature by feature: a hanging-garden facade, a glass living pavilion, green at every window. A concept design story by Creative Boi.">
+<meta property="og:title" content="Urban House · Tectonic Architects">
+<meta property="og:description" content="A city home that hides behind a hanging garden. A concept design story by Creative Boi.">
+<meta property="og:image" content="assets/hero-facade.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E3A2A'/%3E%3Cpath d='M6 4v18M11 4v22M16 4v16M21 4v20M26 4v15' stroke='%235EA04F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-facade.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#glance">Skip to the features at a glance</a>
+
+<header class="bar" id="bar">
+  <a class="wm" href="#garden">Urban House <span class="concept">Concept</span></a>
+  <nav class="rail" aria-label="Features">
+    <a href="#garden">Hanging garden</a>
+    <a href="#arrival">Arrival</a>
+    <a href="#pavilion">Glass pavilion</a>
+    <a href="#daynight">Day to night</a>
+    <a href="#windows">Green windows</a>
+    <a href="#materials">Stone and timber</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1 · hanging garden: the facade, with a slow parallax -->
+  <section class="curtain" id="garden" aria-labelledby="garden-h">
+    <div class="stick">
+      <img class="facade" src="assets/hero-facade.jpg" srcset="assets/m/hero-facade.jpg 1000w, assets/hero-facade.jpg 2400w" sizes="(max-width:1100px) 300vw, 100vw" alt="The house among tall trees: a hanging garden of vines falls from the roof planter over a stone wall and a timber gate">
+      <div class="facade-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1 id="garden-h">Urban House</h1>
+        <p>A city home by Tectonic Architects that hides behind a hanging garden.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · arrival -->
+  <section class="arrival" id="arrival" aria-labelledby="arrival-h">
+    <figure class="arr-ph"><img src="assets/garage.jpg" srcset="assets/m/garage.jpg 900w, assets/garage.jpg 1440w" sizes="100vw" alt="The entrance court: a paved drive under trees, the house's planted overhang above" loading="lazy"></figure>
+    <div class="arr-copy">
+      <h2 id="arrival-h">Arrive under trees, not concrete.</h2>
+      <p>The drive runs in under a deep, planted overhang, with trees left standing in the court and a lawn to one side. The street noise drops before you reach the door.</p>
+    </div>
+  </section>
+
+  <!-- 3 · glass pavilion (peak) -->
+  <section class="pav" id="pavilion" aria-labelledby="pav-h">
+    <div class="stick">
+      <img class="ph" id="pavPh" src="assets/living-2x.jpg" srcset="assets/m/living.jpg 900w, assets/living-2x.jpg 2312w" sizes="(max-width:860px) 300vw, 100vw" alt="The double-height living pavilion: timber-framed glass on three sides, trees all around" loading="lazy">
+      <div class="pav-shade" aria-hidden="true"></div>
+      <div class="panel">
+        <h2 id="pav-h">Glass on three sides.</h2>
+        <ol class="walls-list" id="wallsList">
+          <li data-w="0">A double-height living room open to the garden on every side but one.</li>
+          <li data-w="1">Left: full-height glass in timber frames, trees right up to the pane.</li>
+          <li data-w="2">Ahead: the garden wall slides open, so the room becomes a veranda.</li>
+          <li data-w="3">Right: more glass, more green. Three sides, one room.</li>
+        </ol>
+        <svg class="plan" viewBox="0 0 200 200" role="img" aria-label="Plan of the living pavilion: glass on the left, garden and right walls, a solid wall at the back">
+          <line class="solid" x1="30" y1="30" x2="170" y2="30"/>
+          <line class="wall" id="wL" x1="30" y1="30" x2="30" y2="170"/>
+          <line class="wall" id="wF" x1="30" y1="170" x2="170" y2="170"/>
+          <line class="wall" id="wR" x1="170" y1="30" x2="170" y2="170"/>
+          <circle cx="100" cy="100" r="5" class="you"/>
+          <text x="72" y="20">solid wall</text><text x="80" y="192">garden</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · day to night -->
+  <section class="dn" id="daynight" aria-labelledby="dn-h">
+    <div class="stick">
+      <img class="d" src="assets/3.jpg" srcset="assets/m/3.jpg 900w, assets/3.jpg 1440w" sizes="100vw" alt="The pavilion by day, its glass doors open to the garden" loading="lazy">
+      <img class="n" src="assets/3-night.jpg" srcset="assets/m/3-night.jpg 900w, assets/3-night.jpg 1440w" sizes="100vw" alt="The same view at night: the pavilion lit from inside, glowing through its glass" loading="lazy">
+      <div class="dn-copy">
+        <h2 id="dn-h">Open by day, lit like a lantern at night.</h2>
+        <p class="when"><span class="am">Morning</span><span class="pm">Evening</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · green at every window -->
+  <section class="windows" id="windows" aria-labelledby="win-h">
+    <div class="win-copy">
+      <h2 id="win-h">Green at every window.</h2>
+      <p>Planter boxes run along the bedroom sills, so the view out is grass and leaves before it is anything else. Timber floors, soft linen, morning sun.</p>
+    </div>
+    <figure class="w1"><img src="assets/bed-1-still.jpg" srcset="assets/m/bed-1-still.jpg 900w, assets/bed-1-still.jpg 1440w" sizes="(max-width:760px) 100vw, 55vw" alt="Bedroom corner with an armchair and a chest of drawers in front of a window planted with grasses" loading="lazy"><figcaption>Planters at the sill</figcaption></figure>
+    <figure class="w2"><img src="assets/bed-1.jpg" srcset="assets/m/bed-1.jpg 900w, assets/bed-1.jpg 1440w" sizes="(max-width:760px) 100vw, 40vw" alt="Main bedroom under a timber ceiling, windows onto greenery on two sides" loading="lazy"><figcaption>Main bedroom</figcaption></figure>
+  </section>
+
+  <!-- 6 · stone and timber -->
+  <section class="materials" id="materials" aria-labelledby="mat-h">
+    <figure class="m1"><img src="assets/living-dining-at-night.jpg" srcset="assets/m/living-dining-at-night.jpg 900w, assets/living-dining-at-night.jpg 1440w" sizes="(max-width:760px) 100vw, 60vw" alt="Living and dining under a tall ceiling, a run of timber-framed glass along one side" loading="lazy"></figure>
+    <div class="mat-copy">
+      <h2 id="mat-h">Stone, timber and a lot of calm.</h2>
+      <p>The palette stays short on purpose: rough stone at the street, timber frames and ceilings, smooth concrete in the bathrooms. Nothing shouts.</p>
+      <ul class="swatches" aria-label="Materials">
+        <li><i style="background:#72655B"></i>Stone</li>
+        <li><i style="background:#7F502E"></i>Timber</li>
+        <li><i style="background:#9A907E"></i>Concrete</li>
+        <li><i style="background:#4E8F44"></i>Leaf</li>
+      </ul>
+    </div>
+    <figure class="m2"><img src="assets/ensuite-1.jpg" srcset="assets/m/ensuite-1.jpg 900w, assets/ensuite-1.jpg 1440w" sizes="(max-width:760px) 100vw, 34vw" alt="Ensuite with a concrete vanity, a round basin and a planted corner" loading="lazy"></figure>
+  </section>
+
+  <!-- 7 · at a glance -->
+  <section class="glance" id="glance" aria-labelledby="glance-h">
+    <h2 id="glance-h">The house at a glance.</h2>
+    <ol class="features">
+      <li><button type="button" class="fcard" data-photo="hero-facade" aria-label="Enlarge: Hanging garden"><img src="assets/m/hero-facade.jpg" alt="" loading="lazy"></button><b>Hanging garden</b><span>Vines fall over the street facade and screen the house.</span></li>
+      <li><button type="button" class="fcard" data-photo="garage" aria-label="Enlarge: A green arrival"><img src="assets/m/garage.jpg" alt="" loading="lazy"></button><b>A green arrival</b><span>A drive under trees and a planted overhang.</span></li>
+      <li><button type="button" class="fcard" data-photo="living" aria-label="Enlarge: Glass pavilion"><img src="assets/m/living.jpg" alt="" loading="lazy"></button><b>Glass pavilion</b><span>Double-height living, glass on three sides.</span></li>
+      <li><button type="button" class="fcard" data-photo="3-night" aria-label="Enlarge: Day to night"><img src="assets/m/3-night.jpg" alt="" loading="lazy"></button><b>Day to night</b><span>Wide open by day, a lantern after dark.</span></li>
+      <li><button type="button" class="fcard" data-photo="bed-1-still" aria-label="Enlarge: Green windows"><img src="assets/m/bed-1-still.jpg" alt="" loading="lazy"></button><b>Green windows</b><span>Planters at the bedroom sills.</span></li>
+      <li><button type="button" class="fcard" data-photo="ensuite-1" aria-label="Enlarge: Stone and timber"><img src="assets/m/ensuite-1.jpg" alt="" loading="lazy"></button><b>Stone and timber</b><span>A short, quiet palette throughout.</span></li>
+    </ol>
+    <button type="button" class="see-all" data-photo="hero-facade">View all 11 photos</button>
+    <a class="cta" href="https://www.facebook.com/tectonicarchitects" target="_blank" rel="noopener">See more of Tectonic Architects' work</a>
+  </section>
+</main>
+
+<footer class="credits">
+  <p class="who"><strong>Concept website by Creative Boi</strong>: design, development and motion. Not affiliated with Tectonic Architects.</p>
+  <p>Architecture, interior design and landscape: Tectonic Architects. Construction: Crystal Construction. Photography: Shakir Jamaldeen Photography.</p>
+</footer>
+
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo gallery">
+  <figure class="lb-fig">
+    <img id="lbImg" src="assets/hero-facade.jpg" alt="">
+    <figcaption><span id="lbCap"></span><span class="lb-credit">Photo: Shakir Jamaldeen</span><span class="lb-n" id="lbN"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close gallery">Close</button>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

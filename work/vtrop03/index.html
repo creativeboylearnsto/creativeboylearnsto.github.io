@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vtrop.03 Villa · VO+ Architect</title>
+<meta name="description" content="Vtrop.03 Villa by VO+ Architect: a contemporary tropical home in Vinh, Nghệ An, shaped around light, wind and a koi pond. Walk through it, from the street to the stair.">
+<meta property="og:title" content="Vtrop.03 Villa · VO+ Architect">
+<meta property="og:description" content="A tropical house in Vinh, Nghệ An, walked from the street to the stair. Photography by Triệu Chiến.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23F1EFEA'/><rect x='6' y='14' width='20' height='12' fill='none' stroke='%231E2120' stroke-width='2'/><rect x='9' y='7' width='14' height='7' fill='none' stroke='%231E2120' stroke-width='2'/><circle cx='22' cy='23' r='2' fill='%23C8641F'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/street-facade.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#walk">Skip to the walk</a>
+
+<header class="bar">
+  <a class="mark" href="#street" data-go="0" aria-label="VO+ Architect, back to the street">VO<span>+</span> <em>Architect</em></a>
+  <div class="bar-r">
+    <button class="link" type="button" data-lightbox="0">All 18 photos</button>
+    <button class="btn" type="button" data-enquire>Start a project with VO+</button>
+  </div>
+</header>
+
+<nav class="route" aria-label="Walk through the house">
+  <svg viewBox="0 0 300 120" aria-hidden="true" id="routeSvg">
+    <line x1="6" y1="100" x2="294" y2="100" class="ground"/>
+    <rect x="96" y="58" width="150" height="42" class="wall"/>
+    <rect x="108" y="22" width="110" height="36" class="wall"/>
+    <path d="M96 58 L82 55 M218 22 L238 20" class="wall"/>
+    <rect x="160" y="22" width="16" height="78" class="void"/>
+    <path d="M186 100 L205 58" class="stair"/>
+    <rect x="50" y="93" width="44" height="7" class="pond"/>
+    <rect x="38" y="80" width="4" height="20" class="gate"/>
+    <path id="routeLine" d="M12 96 L40 96 L66 96 L100 96 L130 96 L168 96 L196 96 L205 58 L195 50" class="line"/>
+    <circle id="routeDot" r="5" cx="12" cy="96" class="dot"/>
+  </svg>
+  <ol>
+    <li><a href="#street" data-go="0">Street</a></li>
+    <li><a href="#gate" data-go="1">Gate</a></li>
+    <li><a href="#garden" data-go="2">Garden</a></li>
+    <li><a href="#veranda" data-go="3">Veranda</a></li>
+    <li><a href="#glass" data-go="4">Glass</a></li>
+    <li><a href="#inside" data-go="5">Inside</a></li>
+    <li><a href="#atrium" data-go="6">Atrium</a></li>
+    <li><a href="#credits" data-go="7">Credits</a></li>
+  </ol>
+</nav>
+
+<main id="walk">
+  <!-- 1 · STREET: sky and street plate, the name, the house in front of it -->
+  <section class="scene street" id="street" data-scene="0">
+    <div class="stick">
+      <img class="plate" src="assets/street-facade.jpg" alt="" width="1800" height="1109">
+      <h1 class="name"><span class="sr">Vtrop.03 Villa by VO+ Architect</span><span aria-hidden="true">Vtrop.03</span></h1>
+      <img class="house" src="assets/facade-house.png" alt="The street facade of Vtrop.03 Villa: a white upper floor cantilevered over timber gates and grey stone, with vines spilling from a planter" width="1800" height="1109">
+      <div class="card street-card">
+        <p class="kicker">Vinh, Nghệ An · 2024</p>
+        <p class="lead">A tropical house built around light, wind and a koi pond. Walk in from the street.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · GATE: the stone gate splits open onto the garden -->
+  <section class="scene gate" id="gate" data-scene="1">
+    <div class="stick">
+      <img class="behind" src="assets/entry-steps-bonsai.jpg" alt="" width="1800" height="1200">
+      <div class="leaf l"><img src="assets/gate-sign.jpg" alt="" width="1100" height="1649"></div>
+      <div class="leaf r"><img src="assets/gate-sign.jpg" alt="" width="1100" height="1649"></div>
+      <div class="card gate-card">
+        <h2>Stone at the edge, timber at the door.</h2>
+        <p>Grey split-face stone screens the house from the street. Step through and the city goes quiet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · GARDEN: one line, a long slow image (authored silence) -->
+  <section class="scene garden" id="garden" data-scene="2">
+    <figure class="full">
+      <img src="assets/entry-steps-bonsai.jpg" alt="Wide stone stepping slabs over gravel, between a sculpted bonsai pine and palms, leading to a timber door" width="1800" height="1200" data-drift>
+    </figure>
+    <div class="garden-copy">
+      <p class="quiet">Slow down here. Stone, gravel, pine.</p>
+      <figure class="small">
+        <img src="assets/garden-path-wall.jpg" alt="A narrow garden path of stepping stones beside a tall grey stone wall and a timber door" width="1800" height="1200" loading="lazy">
+        <figcaption>Side path along the stone wall</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 · VERANDA: sideways along the koi pond -->
+  <section class="scene veranda" id="veranda" data-scene="3">
+    <div class="stick">
+      <div class="track" id="track">
+        <div class="track-lead">
+          <h2>Along the water.</h2>
+          <p>A koi pond runs the length of the veranda, cooling the air before it reaches the rooms. Slender round columns hold a deep roof, so the walk stays in shade.</p>
+        </div>
+        <figure><img src="assets/lounge-skylight-pond.jpg" alt="An outdoor lounge with two folding chairs under a frosted skylight canopy, a narrow pond and tall tropical plants" width="1800" height="1200" loading="lazy"><figcaption>Outdoor lounge under the frosted skylight</figcaption></figure>
+        <figure><img src="assets/pond-glass-bonsai.jpg" alt="Looking out through floor-to-ceiling glass at a koi pond, a stone waterfall and a bonsai pine" width="1800" height="1200" loading="lazy"><figcaption>The pond and waterfall from inside</figcaption></figure>
+        <figure><img src="assets/ext-vines-detail.jpg" alt="Vines hanging from a long planter under a timber soffit" width="1800" height="1200" loading="lazy"><figcaption>Planters soften every edge</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · GLASS: the peak. The wall slides away and the veranda becomes the living room -->
+  <section class="scene glass" id="glass" data-scene="4">
+    <div class="stick">
+      <img class="inside" src="assets/living-wide.jpg" alt="The double-height living room: a long grey sofa, a stone coffee table, leather armchairs and a floating timber stair" width="1800" height="1200">
+      <img class="outside" src="assets/koi-veranda.jpg" alt="The veranda beside the koi pond, with floor-to-ceiling glass on one side and round columns on the other" width="1800" height="1200">
+      <div class="pane" aria-hidden="true"><i></i></div>
+      <p class="glass-line a" aria-hidden="true">Along the glass.</p>
+      <p class="glass-line b">Then the wall is gone.</p>
+      <p class="sr">The floor-to-ceiling glass slides fully open, joining the veranda and the double-height living room.</p>
+    </div>
+  </section>
+
+  <!-- 6 · INSIDE: spreads -->
+  <section class="scene inside-s" id="inside" data-scene="5">
+    <div class="wrap">
+      <div class="spread first">
+        <div class="txt rise">
+          <h2>One room, two storeys tall.</h2>
+          <p>Living room, kitchen and dining share a single space under a double-height void. Sliding glass runs floor to ceiling, so the pond and garden are always in view.</p>
+        </div>
+        <figure class="rise"><img src="assets/kitchen-to-living.jpg" alt="From the kitchen island across the open living space to the stair and garden glass" width="1800" height="1200" loading="lazy"><figcaption>Kitchen to living room</figcaption></figure>
+      </div>
+      <div class="spread second">
+        <figure class="rise tall"><img src="assets/dining-stairs.jpg" alt="A long walnut dining table with leather chairs beside the glass wall and the floating stair" width="1800" height="1200" loading="lazy"><figcaption>Dining beside the spine stair</figcaption></figure>
+        <div class="txt rise">
+          <h3>A stair like a spine.</h3>
+          <p>Timber treads, frameless glass and a dark marble plinth run beside the tall glass wall. The stair carries light down and lets air move through the whole house.</p>
+          <h3>Materials kept quiet.</h3>
+          <p>Matte grey stone floors, dark walnut, plain white joinery. Nothing competes with the light.</p>
+          <button class="link" type="button" data-lightbox="15">See all 18 photos</button>
+        </div>
+      </div>
+      <div class="strip rise">
+        <figure><img src="assets/kitchen.jpg" alt="A white kitchen with built-in ovens, a long island and the stair beyond" width="1800" height="1200" loading="lazy"><figcaption>Kitchen</figcaption></figure>
+        <figure><img src="assets/living-tv.jpg" alt="A low sofa and walnut wall unit in the living room" width="1800" height="1200" loading="lazy"><figcaption>Living room</figcaption></figure>
+        <figure><img src="assets/dining-to-living.jpg" alt="Looking from the dining table to the living room under a sculptural pendant" width="1800" height="1200" loading="lazy"><figcaption>Dining to living</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · ATRIUM: the void opens upward -->
+  <section class="scene atrium" id="atrium" data-scene="6">
+    <div class="stick">
+      <div class="atrium-copy">
+        <h2>Air goes up. Light comes down.</h2>
+        <p>An open atrium rises through the house to a skylight. Warm air leaves at the top, cool air from the pond side replaces it.</p>
+      </div>
+      <div class="aperture"><img src="assets/atrium-skylight.jpg" alt="Looking up through a white atrium to skylights, with timber screens and glass-block walls" width="1800" height="1200"></div>
+    </div>
+  </section>
+
+  <!-- 8 · CREDITS: the data sheet, the bedroom at rest, one action -->
+  <section class="scene credits" id="credits" data-scene="7">
+    <div class="wrap credits-grid">
+      <figure class="rise"><img src="assets/bedroom.jpg" alt="The main bedroom: a low bed with grey linen, an upholstered headboard and sheer curtains" width="1100" height="1649" loading="lazy"><figcaption>Main bedroom, upper floor</figcaption></figure>
+      <div class="sheet rise">
+        <h2>Vtrop.03 Villa</h2>
+        <dl>
+          <dt>Location</dt><dd>Vinh, Nghệ An, Vietnam</dd>
+          <dt>Floor area</dt><dd>650 m²</dd>
+          <dt>Completed</dt><dd>2024</dd>
+          <dt>Architect</dt><dd>VO+ Architect</dd>
+          <dt>Lead architect</dt><dd>Võ Thành Trung</dd>
+          <dt>Photography</dt><dd>Triệu Chiến</dd>
+          <dt>Featured in</dt><dd>House Of Luxe, November 2026</dd>
+        </dl>
+        <p class="close-line">Building in the heat? We start from the sun and the wind, then draw the house.</p>
+        <button class="btn" type="button" data-enquire>Start a project with VO+</button>
+      </div>
+    </div>
+    <footer class="wrap foot">
+      <span>VO<b>+</b> Architect</span>
+      <span>Portfolio concept page. Project information from House Of Luxe; all photographs © Triệu Chiến, used with credit for a private portfolio study.</span>
+    </footer>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="All photos">
+  <div class="lb-strip" id="lbStrip"></div>
+  <figure class="lb-main"><img id="lbImg" src="assets/street-facade.jpg" alt="Street facade"><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-x" type="button" id="lbClose" aria-label="Close photos">Close</button>
+  <div class="lb-nav"><button type="button" id="lbPrev" aria-label="Previous photo">←</button><button type="button" id="lbNext" aria-label="Next photo">→</button></div>
+</dialog>
+
+<dialog class="enquire" id="enquire" aria-labelledby="enqTitle">
+  <form method="dialog" id="enqForm">
+    <h2 id="enqTitle">Start a project with VO+</h2>
+    <div class="fields">
+      <label>Your name <input name="name" autocomplete="name" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Where is your site? <input name="site" placeholder="City or province"></label>
+      <label>What are you hoping to build? <textarea name="msg" rows="3"></textarea></label>
+      <div class="row"><button class="link" value="cancel" formnovalidate>Cancel</button><button class="btn" value="send">Send</button></div>
+    </div>
+    <p class="done">This is a portfolio concept page, so nothing was sent. On VO+ Architect's own site, this would reach their studio.</p>
+  </form>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
